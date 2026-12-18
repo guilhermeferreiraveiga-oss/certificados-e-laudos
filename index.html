@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Certificados e Laudos</title>
+<meta name="description" content="Relatórios de inspeção NR-13 e certificados de calibração entregues aos seus clientes, com a marca da sua empresa.">
+<style>
+  :root { --azul: #0b3a75; --azul-esc: #0b1f3a; --azul-cl: #2f7bd6; --prata: #c4ccd6; --fundo: #f3f5f8; --texto: #4a5568; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--azul-esc); background: var(--fundo); line-height: 1.5; }
+  a { color: inherit; }
+  .topo { background: linear-gradient(135deg, var(--azul-esc), var(--azul) 70%, #24508f); color: #eef2f7; padding: 72px 24px 88px; text-align: center; border-bottom: 4px solid var(--prata); }
+  .sobre { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: #8db8ee; font-weight: 600; margin: 0 0 12px; }
+  h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; margin: 0 auto 20px; max-width: 900px; }
+  .topo p.lead { font-size: clamp(17px, 2.2vw, 21px); color: #b9c6d8; max-width: 760px; margin: 0 auto 34px; }
+  .botoes { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; flex-direction: column; align-items: center; padding: 16px 28px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 18px; min-width: 260px; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn small { font-weight: 400; font-size: 13px; opacity: .85; margin-top: 2px; }
+  .btn.prim { background: #fbfbf8; color: var(--azul-esc); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .btn.sec { background: transparent; color: #eef2f7; border: 2px solid rgba(255,255,255,.45); }
+  .nota { font-size: 14px; color: #9fb3cc; margin-top: 18px; }
+  .status { display: flex; gap: 10px; justify-content: center; margin: 28px 0 0; flex-wrap: wrap; }
+  .pilula { font-size: 14px; font-weight: 700; padding: 6px 16px; border-radius: 999px; }
+  .verde { background: #1e8a43; color: #fff; } .laranja { background: #e8890c; color: #1b1206; } .vermelho { background: #c62828; color: #fff; }
+  main { max-width: 1120px; margin: 0 auto; padding: 0 24px 64px; }
+  .tela { display: block; width: 100%; max-width: 1040px; margin: -48px auto 0; border-radius: 14px; border: 1px solid #d3dae4; box-shadow: 0 24px 60px rgba(11,31,58,.2); background: #fff; }
+  h2 { font-size: clamp(26px, 3.6vw, 38px); margin: 72px 0 24px; text-align: center; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: #fff; border: 1px solid #d3dae4; border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--texto); font-size: 15.5px; }
+  .dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin-top: 8px; }
+  .dupla img { width: 100%; border-radius: 12px; border: 1px solid #d3dae4; box-shadow: 0 14px 36px rgba(11,31,58,.14); background: #fff; }
+  .dupla ul { padding-left: 20px; color: var(--texto); font-size: 17px; margin: 0; }
+  .dupla li { margin: 8px 0; }
+  .passos { counter-reset: p; list-style: none; padding: 0; margin: 0 auto; max-width: 820px; }
+  .passos li { counter-increment: p; display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid #d3dae4; border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; color: var(--texto); font-size: 16.5px; }
+  .passos li::before { content: counter(p); flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .passos b { color: var(--azul-esc); }
+  code { background: #e3eaf4; color: var(--azul); padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #d3dae4; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid #e3e8ef; font-size: 16px; }
+  th { background: #e3eaf4; color: var(--azul); width: 32%; }
+  .final { background: var(--azul-esc); color: #eef2f7; text-align: center; padding: 56px 24px; margin-top: 72px; }
+  .final h2 { color: #f3f5f8; margin: 0 0 20px; }
+  footer { text-align: center; font-size: 14px; color: #8a94a3; padding: 22px; }
+  @media (max-width: 760px) { .dupla { grid-template-columns: 1fr; } .btn { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <p class="sobre">Relatórios NR-13 · Certificados de calibração</p>
+  <h1>Sistema de Certificados e Laudos</h1>
+  <p class="lead">Organize os relatórios de inspeção NR-13 e os certificados de calibração e entregue aos seus clientes, cada um com login próprio e com a marca da sua empresa.</p>
+  <div class="botoes">
+    <a class="btn prim" href="https://github.com/guilhermeferreiraveiga-oss/certificados-e-laudos/releases/latest/download/Certificados-Laudos-Instalador-1.2.0-x64.exe">⬇ Baixar para Windows 64 bits<small>Recomendado · versão 1.2.0 · 20 MB</small></a>
+    <a class="btn sec" href="https://github.com/guilhermeferreiraveiga-oss/certificados-e-laudos/releases/latest/download/Certificados-Laudos-Instalador-1.2.0-x86.exe">⬇ Baixar para Windows 32 bits<small>Para computadores mais antigos</small></a>
+  </div>
+  <p class="nota">Windows 7 SP1, 8, 10 e 11 · Não sabe qual baixar? Veja em Computador › Propriedades › “Tipo de sistema”.</p>
+  <div class="status"><span class="pilula verde">Em dia</span><span class="pilula laranja">A vencer</span><span class="pilula vermelho">Vencido</span></div>
+</header>
+
+<main>
+  <img class="tela" src="imagens/painel-cliente.jpg" alt="Painel do cliente com equipamentos em dia, a vencer e vencidos">
+
+  <h2>Tudo o que o seu cliente precisa, em um só lugar</h2>
+  <div class="grade">
+    <div class="card"><h3>Painel em cores</h3><p>Equipamentos em dia, a vencer e vencidos, com porcentagens e barras para inspeção NR-13 e calibração.</p></div>
+    <div class="card"><h3>A sua marca</h3><p>Logotipo, razão social, CNPJ e endereço da sua empresa no topo, no login e nos relatórios.</p></div>
+    <div class="card"><h3>Cada cliente vê o que é dele</h3><p>Login e senha individuais para cada indústria atendida.</p></div>
+    <div class="card"><h3>PDFs a um clique</h3><p>Os documentos ficam no seu HD, servidor ou nuvem; o sistema abre o arquivo direto.</p></div>
+    <div class="card"><h3>Rastreabilidade</h3><p>Padrões usados em cada serviço, com certificado e validade, e aviso de padrão vencido.</p></div>
+    <div class="card"><h3>Vencimentos</h3><p>Lista do que vence nos próximos meses, com exportação para Excel, para você renovar antes.</p></div>
+  </div>
+
+  <h2>Com a cara da sua empresa</h2>
+  <div class="dupla">
+    <img src="imagens/login.jpg" alt="Tela de login com o logotipo e os dados da empresa">
+    <ul>
+      <li>Seu logotipo e sua razão social na tela de entrada e em todas as páginas</li>
+      <li>CNPJ, endereço e contatos no rodapé e no relatório impresso</li>
+      <li>Ficha completa de cada equipamento, com histórico de relatórios e certificados</li>
+      <li>Dados guardados no seu computador, não em servidores de terceiros</li>
+    </ul>
+  </div>
+
+  <h2>Instalação em 5 passos</h2>
+  <ol class="passos">
+    <li><span>Clique no botão de download do seu Windows, no topo desta página.</span></li>
+    <li><span>Dê dois cliques no arquivo baixado. Se o Windows avisar “editor desconhecido”, clique em <b>Executar</b> (ou <b>Mais informações › Executar assim mesmo</b>).</span></li>
+    <li><span>Avance até <b>Concluir</b>, com “Abrir o Certificados e Laudos agora” marcado.</span></li>
+    <li><span>Entre com o login <code>admin</code> e a senha <code>admin123</code>, e crie a sua senha.</span></li>
+    <li><span>Em <b>Configurações</b>, cadastre o logotipo, a razão social, o CNPJ e o endereço da sua empresa.</span></li>
+  </ol>
+
+  <h2>Requisitos</h2>
+  <table>
+    <tr><th>Sistema operacional</th><td>Windows 7 SP1, 8, 10 ou 11 (32 ou 64 bits)</td></tr>
+    <tr><th>Navegador</th><td>Google Chrome ou Microsoft Edge (no Windows 7, Chrome 109)</td></tr>
+    <tr><th>Instalação</th><td>Não exige senha de administrador do Windows</td></tr>
+    <tr><th>Internet</th><td>Não é necessária para usar na rede da empresa</td></tr>
+    <tr><th>Documentos</th><td>PDF no HD, no servidor de arquivos ou na nuvem</td></tr>
+  </table>
+</main>
+
+<section class="final">
+  <h2>Comece agora</h2>
+  <div class="botoes">
+    <a class="btn prim" href="https://github.com/guilhermeferreiraveiga-oss/certificados-e-laudos/releases/latest/download/Certificados-Laudos-Instalador-1.2.0-x64.exe">⬇ Baixar para Windows 64 bits<small>versão 1.2.0</small></a>
+    <a class="btn sec" href="https://github.com/guilhermeferreiraveiga-oss/certificados-e-laudos/releases/latest">Todas as versões<small>e o instalador de 32 bits</small></a>
+  </div>
+</section>
+
+<footer>Sistema de Certificados e Laudos · Desenvolvido por TechPress Engenharia</footer>
+</body>
+</html>
